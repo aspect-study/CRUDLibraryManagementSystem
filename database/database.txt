@@ -1,0 +1,46 @@
+CREATE DATABASE library_db;
+USE library_db;
+
+CREATE TABLE books (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(100) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    is_available BOOLEAN NOT NULL DEFAULT true
+);
+
+CREATE TABLE members (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE borrowings (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    member_id INT,
+    book_id INT,
+    borrow_date DATETIME NOT NULL,
+    return_date DATETIME,
+    FOREIGN KEY (member_id) REFERENCES members(id),
+    FOREIGN KEY (book_id) REFERENCES books(id)
+);
+
+INSERT INTO books (title, author, is_available) VALUES 
+('Noli Me Tangere', 'Jose Rizal', true),
+('El Filibusterismo', 'Jose Rizal', true),
+('Without Seeing the Dawn', 'Stevan Javellana', true),
+('The Woman Who Had Two Navels', 'Nick Joaquin', true),
+('State of War', 'Ninotchka Rosca', true),
+('Dekada 70', 'Lualhati Bautista', true),
+('Po-on', 'F. Sionil Jose', true);
+
+-- Insert dummy members (using common Filipino names)
+INSERT INTO members (name, email) VALUES 
+('Gabriel Pascual', 'gabriel.pascual@email.com'),
+('Teresa Diaz', 'teresa.diaz@email.com'),
+('Luis Torres', 'luis.torres@email.com');
+
+-- Insert dummy borrowing records (some books borrowed, some returned)
+INSERT INTO borrowings (member_id, book_id, borrow_date, return_date) VALUES 
+(1, 1, '2024-01-15', '2024-02-01'),
+(2, 3, '2024-02-01', '2024-02-15'),
+(3, 5, '2024-02-10', '2024-02-25');
